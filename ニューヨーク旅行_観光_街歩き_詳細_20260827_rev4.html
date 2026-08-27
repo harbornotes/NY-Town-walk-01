@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ニューヨーク街歩きガイド 詳細版 2026.08.27</title>
+<style>
+  :root {
+    /* Brownstone x Cast Iron テーマ（姉妹ファイル「街歩き_rev3」継承） */
+    --paper: #f1e9d8;
+    --paper-alt: #e9dfc8;
+    --brass-tint: #efe4c8;
+    --card-bg: #fbf7ee;
+    --ink: #26211c;
+    --ink-muted: #6b5f52;
+    --ink-faint: #9c8f7d;
+    --brick: #7a3728;
+    --brick-dark: #5c2a1e;
+    --brass: #b08d57;
+    --brass-light: #e8d9b0;
+    --patina: #4b6d5c;
+    --border: #d9cbab;
+  }
+
+  html {
+    font-size: 16px;
+    --font-body: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", Meiryo, "Yu Gothic", "Segoe UI", sans-serif;
+    --font-display: "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background-color: var(--paper);
+    line-height: 1.5;
+  }
+  body { margin: 0; padding: 0; }
+  * { box-sizing: border-box; }
+
+  .highlight { color: var(--brick-dark); font-weight: 700; }
+  .source { font-size: 0.85em; color: var(--ink-faint); font-style: italic; margin-left: 0.3rem; }
+  .icon { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+
+  .page-container { max-width: 980px; margin: 0 auto; padding: 1.8rem 1.6rem; }
+
+  /* ---- Page top ---- */
+  .page-top {
+    background-color: var(--paper-alt);
+    border-top: 6px solid var(--brick);
+    border-bottom: 2px solid var(--brass);
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .date-tag {
+    display: inline-block;
+    background-color: var(--ink);
+    color: var(--brass-light);
+    padding: 0.25rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+  }
+  .page-top h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.85rem;
+    color: var(--brick);
+    line-height: 1.35;
+    margin: 0 0 0.9rem;
+  }
+  .conclusion-box {
+    background-color: var(--card-bg);
+    padding: 1rem 1.2rem;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--brick);
+  }
+  .conclusion-box ul { list-style: none; padding: 0; margin: 0.6rem 0; }
+  .conclusion-box li { position: relative; padding-left: 1.2rem; margin-bottom: 0.25rem; font-size: 0.96rem; }
+  .conclusion-box li::before {
+    content: ""; position: absolute; left: 0; top: 0.5em;
+    width: 6px; height: 6px; background: var(--brass); transform: rotate(45deg);
+  }
+
+  /* ---- Table of contents（PC：インライン表示／モバイル：ボトムシート） ---- */
+  .toc {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px;
+    padding: 0.9rem 1.2rem 1.05rem; margin: 0 0 1.5rem; text-align: left;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem 1.5rem;
+  }
+  .toc-title-row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; margin-bottom: -0.15rem; }
+  .toc-title { font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; color: var(--ink-faint); letter-spacing: 0.18em; }
+  .toc-close { display: none; }
+  .toc-handle { display: none; }
+  .toc-actions { display: none; }
+  .toc-group-label { font-weight: 700; font-size: 0.92rem; color: var(--brick); padding-bottom: 0.3rem; margin-bottom: 0.4rem; border-bottom: 1px solid var(--border); font-family: var(--font-display); }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.32rem; }
+  .toc-list a { color: var(--ink-muted); text-decoration: none; font-size: 0.88rem; }
+  .toc-list a:hover { color: var(--brick); }
+  .toc-fab { display: none; }
+  .toc-overlay { display: none; }
+
+  /* ---- Accordion (details/summary) 共通リセット ---- */
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::marker { content: ""; }
+  summary:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }
+  .chevron {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: auto; font-size: 0.85rem; color: var(--ink-faint); flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  details[open] > summary .chevron { transform: rotate(180deg); }
+  .s-title { min-width: 0; overflow-wrap: break-word; }
+
+  /* ---- Section titles ---- */
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.55rem;
+    color: var(--brick);
+    border-bottom: 2px solid var(--brick);
+    padding-bottom: 0.35rem;
+    margin: 1.9rem 0 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .section-lead { font-size: 0.98rem; color: var(--ink-muted); font-weight: 700; margin: 0 0 0.9rem; }
+
+  /* ---- Method flow (5 steps) ---- */
+  .route-track { border-left: 3px solid var(--brass); margin-left: 0.5rem; padding-left: 1.45rem; }
+  .method-row { position: relative; padding-bottom: 0.9rem; }
+  .method-row:last-child { padding-bottom: 0; }
+  .method-row::before {
+    content: ""; position: absolute; left: -1.7rem; top: 0.2rem;
+    width: 0.8rem; height: 0.8rem; border-radius: 50%;
+    background: var(--brick); border: 2px solid var(--brass);
+  }
+  .method-card { background: var(--card-bg); border: 1px solid var(--border); padding: 0.65rem 0.9rem; }
+  .method-title { font-family: var(--font-display); font-weight: 700; color: var(--brick); font-size: 1.08rem; margin-bottom: 0.3rem; }
+  .method-card p { margin: 0; font-size: 0.96rem; line-height: 1.58; }
+
+  /* ---- Compare pair ---- */
+  .compare-pair {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch;
+    background: var(--card-bg); border: 1px solid var(--border); margin-bottom: 0.7rem;
+  }
+  .cp-zone { padding: 0.6rem 0.85rem; font-weight: 700; font-size: 0.98rem; min-width: 0; overflow-wrap: break-word; }
+  .cp-zone.a { background: var(--paper-alt); }
+  .cp-zone.b { background: var(--brass-tint); text-align: right; }
+  .cp-badge {
+    display: flex; align-items: center; justify-content: center;
+    width: 2.1rem; height: 2.1rem; margin: auto 0.7rem;
+    border-radius: 50%; background: var(--ink); border: 1.5px solid var(--brass); color: var(--brass-light);
+    flex-shrink: 0;
+  }
+  .cp-desc {
+    grid-column: 1 / -1; padding: 0.5rem 0.85rem 0.65rem; font-size: 0.94rem; color: var(--ink-muted);
+    border-top: 1px dashed var(--border);
+  }
+  .compare-note {
+    margin-top: 1rem; background: var(--paper-alt); border-left: 4px solid var(--brick);
+    padding: 0.75rem 1rem; font-size: 0.98rem; line-height: 1.6;
+  }
+
+  /* ---- Top10 table ---- */
+  .table-responsive { overflow-x: auto; }
+  .top10-table { width: 100%; border-collapse: collapse; background: var(--card-bg); border: 1px solid var(--border); }
+  .top10-table th, .top10-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.95rem; }
+  .top10-table th { background-color: var(--brick); font-weight: 700; color: var(--brass-light); font-family: var(--font-display); }
+  .top10-table tbody tr:nth-child(even) { background-color: var(--paper-alt); }
+  .rank-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    background: var(--ink); border: 1.5px solid var(--brass); color: var(--brass-light);
+    font-weight: 700; font-size: 0.85rem; font-family: var(--font-display);
+  }
+
+  /* ---- Area card (details/summary) ---- */
+  .area-card { border: 1px solid var(--border); margin-bottom: 1.1rem; }
+  .area-header {
+    position: relative;
+    background: var(--paper-alt); border-top: 4px solid var(--brick); border-bottom: 1px solid var(--brass);
+    padding: 0.9rem 1.1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.9rem;
+  }
+  .area-header .chevron { position: absolute; top: 0.9rem; right: 1.1rem; }
+  .area-title-row { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+  .area-title-row > div { min-width: 0; }
+  .area-number {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--ink); color: var(--brass-light);
+    font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; border: 2px solid var(--brass);
+  }
+  .area-header h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--brick); margin: 0 0 0.25rem; }
+  .stars { color: var(--brass); font-size: 1.05rem; letter-spacing: 2px; }
+  .stars .star-faint { color: var(--ink-faint); }
+  .area-badge {
+    display: inline-block; background: var(--brick-dark); color: var(--brass-light); border: 1px solid var(--brass);
+    padding: 0.22rem 0.75rem; font-size: 0.82rem; font-weight: 700; margin-top: 0.2rem;
+  }
+  .area-concept {
+    font-family: var(--font-display); font-style: italic; font-weight: 700; color: var(--brick-dark);
+    font-size: 1.02rem; border-left: 3px solid var(--brass); padding-left: 0.65rem; max-width: 46%;
+    min-width: 0; overflow-wrap: break-word;
+  }
+  .area-body { padding: 1.05rem 1.2rem; background: var(--card-bg); }
+  .area-intro { font-size: 1.02rem; margin: 0 0 0.85rem; }
+
+  /* ---- Route box (waypoint chains) ---- */
+  .route-box { background: var(--paper-alt); border: 1px solid var(--border); padding: 0.85rem 1rem; margin-bottom: 0.95rem; }
+  .route-box-title { font-weight: 700; color: var(--brick); margin-bottom: 0.5rem; font-size: 0.98rem; }
+  .route-nodes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem; }
+  .route-node {
+    display: flex; align-items: center; gap: 0.45rem; background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 999px; padding: 0.22rem 0.85rem 0.22rem 0.22rem; font-size: 0.87rem;
+  }
+  .node-num {
+    display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+    background: var(--brick); color: #fff; font-weight: 700; font-size: 0.75rem; border: 1.3px solid var(--brass); flex-shrink: 0;
+  }
+  .node-link { width: 1rem; height: 2px; background: var(--brass); flex-shrink: 0; }
+  .route-note { margin-top: 0.55rem; font-size: 0.9rem; color: var(--ink-muted); }
+  .route-box-summary {
+    font-family: var(--font-display); font-weight: 700; color: var(--brick); font-size: 1.15rem;
+    margin: 0 0 0.35rem; display: flex; align-items: center; gap: 0.6rem; overflow-wrap: break-word;
+  }
+  .route-box .lead-bold { font-weight: 700; margin: 0 0 0.6rem; font-size: 0.96rem; }
+
+  /* ---- Street cards ---- */
+  .street-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+  @media (min-width: 720px) { .street-grid { grid-template-columns: 1fr 1fr; } }
+  .street-card { background: var(--paper); border: 1px solid var(--border); padding: 0.8rem 0.95rem; }
+  .street-card-head { display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px dashed var(--brass); padding-bottom: 0.42rem; margin-bottom: 0.55rem; }
+  .street-idx {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--ink); color: var(--brass-light);
+    font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; border: 1.5px solid var(--brass);
+  }
+  .street-card h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; color: var(--brick); margin: 0; min-width: 0; overflow-wrap: break-word; }
+  .street-card p { font-size: 0.94rem; margin: 0 0 0.5rem; line-height: 1.58; }
+  .street-card p:last-child { margin-bottom: 0; }
+
+  .point-label { display: inline-block; padding: 0.16rem 0.65rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; margin: 0 0 0.42rem; }
+  .point-label.top { background: var(--brick-dark); color: var(--brass-light); border: 1px solid var(--brass); }
+  .point-label.accent { background: var(--brick); color: var(--brass-light); }
+  .point-label.fact { background: var(--brass); color: var(--ink); }
+  .point-label.soft { background: var(--paper-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+
+  .check-list { list-style: none; margin: 0 0 0.55rem; padding: 0; }
+  .check-list li { position: relative; padding-left: 1.15rem; margin-bottom: 0.22rem; font-size: 0.93rem; }
+  .check-list li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 6px; height: 6px; background: var(--brass); transform: rotate(45deg); }
+
+  /* ---- Info box (asides) ---- */
+  .info-box { background: var(--paper-alt); border-left: 4px solid var(--brick); padding: 0.65rem 0.85rem; margin: 0.75rem 0; font-size: 0.94rem; line-height: 1.58; }
+  .info-box strong.label { color: var(--brick); font-family: var(--font-display); }
+
+  /* ---- Notice plate (warnings) ---- */
+  .notice-plate { background-color: var(--ink); border: 2px solid var(--brass); padding: 0.75rem 0.95rem; color: var(--brass-light); margin-top: 0.95rem; font-size: 0.95rem; line-height: 1.58; }
+  .notice-plate .notice-title { display: block; color: #fff; font-weight: 700; font-family: var(--font-display); margin-bottom: 0.3rem; font-size: 1.02rem; }
+
+  /* ---- Priority box (positive ranking) ---- */
+  .priority-box { background: var(--card-bg); border: 1px solid var(--border); border-top: 3px solid var(--brick-dark); padding: 0.8rem 0.95rem; margin-top: 0.95rem; }
+  .priority-box h5 { font-family: var(--font-display); font-weight: 700; color: var(--brick); margin: 0 0 0.5rem; font-size: 1.05rem; }
+  .priority-box ul { list-style: none; padding: 0; margin: 0; }
+  .priority-box li { font-size: 0.94rem; margin-bottom: 0.35rem; }
+  .priority-box li:last-child { margin-bottom: 0; }
+  .tier-top { color: var(--brick-dark); font-weight: 700; }
+  .tier-mid { color: var(--ink); font-weight: 700; }
+  .tier-low { color: var(--ink-muted); font-weight: 700; }
+
+  /* ---- Mini cards (12-14 appendix areas) ---- */
+  .mini-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; margin-bottom: 1.1rem; }
+  @media (min-width: 720px) { .mini-grid { grid-template-columns: 1fr 1fr; } }
+  .mini-card { background: var(--paper); border: 1px solid var(--border); padding: 0.85rem 1rem; }
+  .mini-card.full { grid-column: 1 / -1; }
+  .mini-card > summary {
+    font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--brick);
+    margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.6rem; overflow-wrap: break-word;
+  }
+  .mini-card p { font-size: 0.93rem; line-height: 1.58; margin: 0 0 0.5rem; }
+  .mini-card p:last-child { margin-bottom: 0; }
+  .mini-sub-grid { display: grid; grid-template-columns: 1fr; gap: 0.65rem 1rem; margin-top: 0.65rem; }
+  @media (min-width: 620px) { .mini-sub-grid { grid-template-columns: 1fr 1fr; } }
+  .msg-item strong { color: var(--brick-dark); display: block; margin-bottom: 0.2rem; font-family: var(--font-display); }
+  .msg-item p { font-size: 0.9rem; margin: 0; }
+
+  /* ---- Bottom summary ---- */
+  .page-bottom { background: var(--paper-alt); border-top: 4px solid var(--brick); padding: 1.2rem 1.4rem; margin-top: 1.7rem; text-align: center; }
+  .page-bottom h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--brick); margin: 0 0 0.6rem; }
+  .page-bottom p { font-size: 1rem; line-height: 1.6; margin: 0; }
+
+  /* ================= MOBILE (スマートフォン) ================= */
+  @media screen and (max-width: 640px) {
+    body { -webkit-tap-highlight-color: transparent; }
+    .page-container { padding: 1.1rem 0.85rem 2.4rem; }
+
+    .page-top { padding: 1.1rem 1.2rem; }
+    .page-top h1 { font-size: 1.5rem; }
+
+    .section-title { margin: 1.5rem 0 0.4rem; font-size: 1.3rem; }
+
+    .area-card { margin-bottom: 0.7rem; }
+    .area-header { padding: 0.8rem 2.4rem 0.8rem 1rem; }
+    .area-title-row { flex-wrap: wrap; }
+    .area-concept { max-width: 100%; margin-top: 0.5rem; }
+
+    .mini-grid { grid-template-columns: 1fr; }
+    .mini-card { padding: 0.85rem 1rem; }
+
+    /* 表：固定レイアウトで折り返しを保証（幅超過による見切れを防止） */
+    .top10-table { table-layout: fixed; }
+    .top10-table th, .top10-table td { padding: 0.45rem 0.4rem; font-size: 0.85rem; overflow-wrap: break-word; }
+    .top10-table th:nth-child(1), .top10-table td:nth-child(1) { width: 15%; }
+    .top10-table th:nth-child(2), .top10-table td:nth-child(2) { width: 26%; }
+    .top10-table th:nth-child(3), .top10-table td:nth-child(3) { width: 26%; }
+    .top10-table th:nth-child(4), .top10-table td:nth-child(4) { width: 33%; }
+    .rank-badge { width: 1.5rem; height: 1.5rem; font-size: 0.72rem; }
+
+    /* タップ時のフィードバック */
+    .area-header:active, .mini-card > summary:active, .route-box-summary:active { background: var(--brass-tint); }
+
+    /* 目次：どのスクロール位置からでも即座に呼び出せるボトムシートに変更 */
+    body.toc-open { overflow: hidden; }
+
+    .toc-fab {
+      display: flex; align-items: center; gap: 6px;
+      position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      background: var(--brick); color: var(--brass-light); border: 1px solid var(--brass); border-radius: 999px;
+      padding: 12px 18px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 700;
+      box-shadow: 0 8px 20px -6px rgba(38, 33, 28, 0.55);
+    }
+    .toc-fab-icon { font-size: 1rem; line-height: 1; }
+    .toc-fab[aria-expanded="true"] { background: var(--ink); }
+
+    .toc-overlay {
+      display: block; position: fixed; inset: 0; z-index: 55;
+      background: rgba(38, 33, 28, 0.45);
+      opacity: 0; visibility: hidden; transition: opacity 0.2s ease;
+    }
+    .toc-overlay.is-open { opacity: 1; visibility: visible; }
+
+    nav.toc#siteToc {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 58;
+      max-height: 78vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      display: block; grid-template-columns: none;
+      background: var(--paper);
+      padding: 0.6rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+      margin: 0; border-radius: 16px 16px 0 0;
+      box-shadow: 0 -10px 26px -12px rgba(38, 33, 28, 0.45);
+      transform: translateY(105%);
+      transition: transform 0.28s ease;
+    }
+    nav.toc#siteToc.is-open { transform: translateY(0); }
+    nav.toc#siteToc .toc-handle {
+      display: block; width: 38px; height: 4px; border-radius: 999px;
+      background: var(--border); margin: 0.55rem auto 0.65rem;
+    }
+    .toc-group + .toc-group { margin-top: 0.9rem; }
+    .toc-close {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--paper-alt); color: var(--brick); font-size: 0.85rem;
+    }
+    .toc-actions { display: flex; gap: 0.6rem; margin: 0.65rem 0 0.85rem; }
+    .toc-action-btn {
+      flex: 1; font-family: var(--font-body); font-size: 0.8rem; font-weight: 700;
+      color: var(--brick); background: var(--paper-alt); border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 10px;
+    }
+    .toc-action-btn:active { background: var(--brick); color: var(--brass-light); }
+    #tocCollapseAllBtn { color: var(--ink-muted); }
+    #tocCollapseAllBtn:active { background: var(--ink-muted); color: #fff; }
+  }
+
+  /* ================= PRINT ================= */
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; color-adjust: exact; }
+    @page { size: A4; margin: 10mm 10mm; }
+    html { font-size: 12.5px; line-height: 1.24; }
+    body { background: #fff; }
+    :root {
+      --ink-muted: #4a4038;
+      --ink-faint: #6b6259;
+    }
+    .page-container { max-width: 100%; padding: 0; }
+    .toc, .toc-fab, .toc-overlay, .chevron { display: none !important; }
+
+    .page-top { padding: 0.5rem 0.7rem; margin-bottom: 0.55rem; border-top-width: 3px; }
+    .page-top h1 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .date-tag { padding: 0.1rem 0.45rem; margin-bottom: 0.3rem; }
+    .conclusion-box { padding: 0.45rem 0.65rem; font-size: 0.98rem; }
+    .conclusion-box ul { margin: 0.32rem 0; }
+    .conclusion-box li { margin-bottom: 0.1rem; }
+
+    .section-title { margin: 0.65rem 0 0.22rem; padding-bottom: 0.16rem; font-size: 1.12rem; }
+    .section-lead { margin-bottom: 0.35rem; }
+
+    .route-track { padding-left: 0.95rem; }
+    .method-row { padding-bottom: 0.35rem; }
+    .method-card { padding: 0.35rem 0.5rem; }
+
+    .compare-pair { margin-bottom: 0.32rem; break-inside: avoid; }
+    .cp-zone { padding: 0.32rem 0.5rem; }
+    .cp-desc { padding: 0.28rem 0.5rem 0.35rem; }
+    .compare-note { padding: 0.42rem 0.62rem; margin-top: 0.5rem; break-inside: avoid; }
+
+    .top10-table th, .top10-table td { padding: 0.28rem 0.45rem; }
+    .top10-table tr { break-inside: avoid; }
+
+    .area-card { margin-bottom: 0.42rem; }
+    .area-header { padding: 0.4rem 0.55rem; }
+    .area-body { padding: 0.48rem 0.6rem; }
+    .area-intro { margin-bottom: 0.35rem; }
+    .area-number { width: 1.6rem; height: 1.6rem; font-size: 0.82rem; }
+    .area-header h3 { font-size: 1.02rem; }
+
+    .route-box { padding: 0.4rem 0.52rem; margin-bottom: 0.4rem; break-inside: avoid; }
+    .route-box-title { margin-bottom: 0.25rem; }
+    .route-node { padding: 0.08rem 0.55rem 0.08rem 0.08rem; break-inside: avoid; }
+    .node-num { width: 1.15rem; height: 1.15rem; }
+    .route-note { margin-top: 0.22rem; }
+
+    .street-grid { grid-template-columns: 1fr 1fr; gap: 0.4rem; align-items: start; }
+    .street-card { padding: 0.4rem 0.52rem; }
+    .street-card-head { padding-bottom: 0.2rem; margin-bottom: 0.25rem; }
+    .street-idx { width: 1.25rem; height: 1.25rem; font-size: 0.7rem; }
+    .street-card p { margin-bottom: 0.22rem; }
+    .point-label { margin-bottom: 0.2rem; }
+    .check-list { margin-bottom: 0.24rem; }
+    .check-list li { margin-bottom: 0.1rem; }
+
+    .info-box, .notice-plate, .priority-box { padding: 0.38rem 0.52rem; margin: 0.38rem 0 0; }
+    .notice-plate .notice-title { margin-bottom: 0.14rem; }
+    .priority-box li { margin-bottom: 0.15rem; }
+
+    .mini-grid { grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-bottom: 0.42rem; align-items: start; }
+    .mini-card { padding: 0.4rem 0.52rem; }
+    .mini-card p { margin-bottom: 0.22rem; }
+    .mini-sub-grid { gap: 0.35rem 0.55rem; margin-top: 0.3rem; }
+
+    .page-bottom { padding: 0.5rem 0.7rem; margin-top: 0.45rem; }
+
+    h2, h3, h4, .section-title, .area-header h3, .street-card h4 { break-after: avoid; }
+    .street-card, .mini-card, .info-box, .notice-plate, .priority-box, .page-bottom { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<button type="button" class="toc-fab" id="tocFabBtn" aria-expanded="false" aria-controls="siteToc">
+  目次<span class="toc-fab-icon">☰</span>
+</button>
+<div class="toc-overlay" id="tocOverlay"></div>
+
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="page-top">
+    <div class="date-tag">2026年8月27日現在 推奨</div>
+    <h1>ニューヨーク街歩きガイド<br>〜「街そのもの」を味わう視点とルート〜</h1>
+    <div class="conclusion-box">
+      <p>今回の工程を改めて確認しました。特に街歩きとして時間を取っているのは、8/29 Lower Manhattan→DUMBO→Brooklyn Heights、8/30 West Village、9/1 Upper East Side、9/6 Meatpacking→West Village→SoHo／NoLitaです。この中で「ニューヨークの街そのもの」を味わうなら、私は次のように歩きます。</p>
+      <ul>
+        <li><strong>West Village：</strong>Grove St / Bedford St / Commerce St / W 10th St</li>
+        <li><strong>SoHo：</strong>Greene St / Wooster St / Mercer St / Broome St</li>
+        <li><strong>Brooklyn Heights：</strong>Willow St / Pineapple St / Pierrepont St / Columbia Heights</li>
+        <li><strong>DUMBO：</strong>Washington St / Water St / Plymouth St</li>
+        <li><strong>Lower Manhattan：</strong>Wall St / Broad St / Stone St / South William St</li>
+        <li><strong>Meatpacking：</strong>Gansevoort St / Little W 12th St / Washington St</li>
+        <li><strong>Upper East Side：</strong>Madison Ave / Park Ave / E 70th–74th St</li>
+      </ul>
+      <p>以下、「どの通りを歩くか」「どこを見ればよいか」「何を感じる場所か」まで具体化します。</p>
+    </div>
+  </div>
+
+  <!-- 目次 -->
+  <nav class="toc" id="siteToc" aria-label="目次">
+    <span class="toc-handle" aria-hidden="true"></span>
+    <div class="toc-title-row">
+      <div class="toc-title">目次</div>
+      <button type="button" class="toc-close" aria-label="目次を閉じる">✕</button>
+    </div>
+    <div class="toc-actions">
+      <button type="button" class="toc-action-btn" id="tocExpandAllBtn">すべて開く</button>
+      <button type="button" class="toc-action-btn" id="tocCollapseAllBtn">すべて閉じる</button>
+    </div>
+    <div class="toc-group">
+      <div class="toc-group-label">8/29　Lower Manhattan圏</div>
+      <ul class="toc-list">
+        <li><a href="#area-1">Lower Manhattan</a></li>
+        <li><a href="#area-2">DUMBO</a></li>
+        <li><a href="#area-3">DUMBO → Brooklyn Heights</a></li>
+        <li><a href="#area-4">Brooklyn Heights</a></li>
+      </ul>
+    </div>
+    <div class="toc-group">
+      <div class="toc-group-label">8/30　West Village</div>
+      <ul class="toc-list">
+        <li><a href="#area-5">West Village</a></li>
+      </ul>
+    </div>
+    <div class="toc-group">
+      <div class="toc-group-label">9/1　Upper East Side</div>
+      <ul class="toc-list">
+        <li><a href="#area-10">Upper East Side</a></li>
+      </ul>
+    </div>
+    <div class="toc-group">
+      <div class="toc-group-label">9/6　Meatpacking圏</div>
+      <ul class="toc-list">
+        <li><a href="#area-8">Meatpacking District</a></li>
+        <li><a href="#area-9">Chelsea</a></li>
+      </ul>
+    </div>
+    <div class="toc-group">
+      <div class="toc-group-label">その他のエリア</div>
+      <ul class="toc-list">
+        <li><a href="#area-6">SoHo</a></li>
+        <li><a href="#area-7">NoLita</a></li>
+        <li><a href="#area-11">Midtown</a></li>
+        <li><a href="#area-12">Yankee Stadium周辺</a></li>
+        <li><a href="#area-13">Queens / US Open</a></li>
+        <li><a href="#area-14">Central Park</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 一番おすすめしたい歩き方 -->
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    一番おすすめしたい歩き方
+  </h2>
+  <p class="section-lead">通りを歩くとき、毎回この順番で見てください。</p>
+  <div class="route-track">
+    <div class="method-row"><div class="method-card">
+      <div class="method-title">① まず100m先を見る</div>
+      <p>通り全体の幅・高さ・木・空を見る。</p>
+    </div></div>
+    <div class="method-row"><div class="method-card">
+      <div class="method-title">② 次に2～5階を見る</div>
+      <p>NYでは1階が改装されていることが多い。本来の建築は上階の方が分かります。</p>
+    </div></div>
+    <div class="method-row"><div class="method-card">
+      <div class="method-title">③ 次に玄関を見る</div>
+      <p>住宅なら、誰がどう暮らすための建物だったかが分かります。</p>
+    </div></div>
+    <div class="method-row"><div class="method-card">
+      <div class="method-title">④ 次に地面を見る</div>
+      <p>Stone Street、DUMBO、Meatpackingでは特に重要。舗装・線路跡・loading用途など、道路も歴史資料です。</p>
+    </div></div>
+    <div class="method-row"><div class="method-card">
+      <div class="method-title">⑤ 最後に人を見る</div>
+      <p>観光客だけか。犬を散歩している人がいるか。子ども連れがいるか。仕事帰りか。delivery workerが多いか。住宅なのか、観光地なのか、business districtなのか。<br>建物だけでは分からない<strong class="highlight">「現在の街」</strong>が見えます。</p>
+    </div></div>
+  </div>
+
+  <!-- 意識して比較してほしい組み合わせ -->
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7h8M8 17h8M7 12h10M5 12l3-3m-3 3l3 3m11-3l-3-3m3 3l-3 3"/></svg>
+    意識して比較してほしい組み合わせ
+  </h2>
+  <p class="section-lead">これが一番ニューヨークを面白くします。</p>
+
+  <div class="compare-pair">
+    <div class="cp-zone a">Stone Street</div>
+    <div class="cp-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 7h13M7 7l4-4M7 7l4 4M17 17H4M17 17l-4-4m4 4l-4 4"/></svg></div>
+    <div class="cp-zone b">Midtown Fifth Ave</div>
+    <div class="cp-desc">17世紀以来の道路と計画都市。</div>
+  </div>
+  <div class="compare-pair">
+    <div class="cp-zone a">DUMBO Plymouth St</div>
+    <div class="cp-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 7h13M7 7l4-4M7 7l4 4M17 17H4M17 17l-4-4m4 4l-4 4"/></svg></div>
+    <div class="cp-zone b">Brooklyn Heights Willow St</div>
+    <div class="cp-desc">工場と住宅。</div>
+  </div>
+  <div class="compare-pair">
+    <div class="cp-zone a">West Village Grove St</div>
+    <div class="cp-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 7h13M7 7l4-4M7 7l4 4M17 17H4M17 17l-4-4m4 4l-4 4"/></svg></div>
+    <div class="cp-zone b">Upper East Side E73rd St</div>
+    <div class="cp-desc">どちらも高級住宅街だが、全く違う。</div>
+  </div>
+  <div class="compare-pair">
+    <div class="cp-zone a">SoHo Greene St</div>
+    <div class="cp-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 7h13M7 7l4-4M7 7l4 4M17 17H4M17 17l-4-4m4 4l-4 4"/></svg></div>
+    <div class="cp-zone b">NoLita Elizabeth St</div>
+    <div class="cp-desc">大規模loftと小規模住宅・店舗。</div>
+  </div>
+  <div class="compare-pair">
+    <div class="cp-zone a">Meatpacking Gansevoort St</div>
+    <div class="cp-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 7h13M7 7l4-4M7 7l4 4M17 17H4M17 17l-4-4m4 4l-4 4"/></svg></div>
+    <div class="cp-zone b">West Village Bedford St</div>
+    <div class="cp-desc">労働・物流都市と住宅都市。</div>
+  </div>
+  <div class="compare-pair">
+    <div class="cp-zone a">Times Square</div>
+    <div class="cp-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 7h13M7 7l4-4M7 7l4 4M17 17H4M17 17l-4-4m4 4l-4 4"/></svg></div>
+    <div class="cp-zone b">Central Park</div>
+    <div class="cp-desc">人工的情報過多と、人工的につくられた静かな自然。</div>
+  </div>
+
+  <div class="compare-note">
+    ここまで比較できると、ニューヨークは「摩天楼がある巨大都市」ではなく、<br><strong>時代も用途も住民も異なる小さな都市が隣接してできた巨大な集合体</strong><br>として見えてくると思います。
+  </div>
+
+  <!-- 絶対歩いてほしい10本 -->
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    今回の「絶対歩いてほしい10本」
+  </h2>
+  <p class="section-lead">旅行中、全部覚える必要はありません。この10本だけ頭に入れておけば十分です。</p>
+  <div class="table-responsive">
+    <table class="top10-table">
+      <thead><tr><th>順位</th><th>通り名</th><th>エリア</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td><span class="rank-badge">1</span></td><td><strong>Grove St</strong></td><td>West Village</td><td>住宅街らしさ</td></tr>
+        <tr><td><span class="rank-badge">2</span></td><td><strong>Greene St</strong></td><td>SoHo</td><td>cast ironが最も分かりやすい</td></tr>
+        <tr><td><span class="rank-badge">3</span></td><td><strong>Willow St</strong></td><td>Brooklyn Heights</td><td>rowhouse</td></tr>
+        <tr><td><span class="rank-badge">4</span></td><td><strong>Stone St</strong></td><td>Lower Manhattan</td><td>17世紀街路＋19世紀低層建築</td></tr>
+        <tr><td><span class="rank-badge">5</span></td><td><strong>Washington St</strong></td><td>DUMBO</td><td>工業街＋Manhattan Bridge</td></tr>
+        <tr><td><span class="rank-badge">6</span></td><td><strong>Bedford St</strong></td><td>West Village</td><td>日常と住宅</td></tr>
+        <tr><td><span class="rank-badge">7</span></td><td><strong>Gansevoort St</strong></td><td>Meatpacking</td><td>歴史と変則街路</td></tr>
+        <tr><td><span class="rank-badge">8</span></td><td><strong>Elizabeth St</strong></td><td>NoLita</td><td>小さな街の粒</td></tr>
+        <tr><td><span class="rank-badge">9</span></td><td><strong>E 73rd St</strong></td><td>Upper East Side</td><td>住宅建築</td></tr>
+        <tr><td><span class="rank-badge">10</span></td><td><strong>Plymouth St</strong></td><td>DUMBO</td><td>観光地化以前の工業街感が残る</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- エリア別詳細ルートと視点 -->
+  <h2 class="section-title">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg>
+    エリア別詳細ルートと視点
+  </h2>
+
+  <!-- 1 Lower Manhattan -->
+  <details class="area-card" id="area-1" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">1</span>
+        <div><h3>8月29日 Lower Manhattan</h3><div class="stars">★★★★★</div></div>
+      </div>
+      <div class="area-concept">「400年前の道路の上に世界金融都市が載っている」</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">ここは建物以上に道路を見る場所です。</p>
+
+      <div class="route-box">
+        <div class="route-box-title">私ならこの順番</div>
+        <div class="route-nodes">
+          <div class="route-node"><span class="node-num">1</span>9/11 Memorial</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">2</span>Trinity Church</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">3</span>Wall Street</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">4</span>Broad Street</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">5</span>Stone Street</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">6</span>South William Street</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">7</span>Hanover Square</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">8</span>Pier 11</div>
+        </div>
+        <p class="route-note">純粋な徒歩なら30分前後ですが、街を見るなら45～60分使ってよいルートです。</p>
+      </div>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">1</span><h4>Broadway ― Trinity Church前</h4></div>
+          <span class="point-label fact">見るもの</span>
+          <p>まずBroadwayからTrinity Churchを見る。ここでは、<br>古い教会<br>＋細いWall Street<br>＋その背後の超高層ビル<br>を一枚の風景として見てください。建物単体より、<br><strong class="highlight">「19世紀の教会を21世紀の金融都市が取り囲んでいる」</strong><br>構図が面白い。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">2</span><h4>Wall Street</h4></div>
+          <p>Broadway → Broad Streetが最重要。距離はわずか数百mです。しかし、ニューヨークを象徴するstreet canyonを体感できます。</p>
+          <span class="point-label fact">見るところ</span>
+          <p>頭上を見上げてください。Lower ManhattanはMidtownに比べて道路が狭いので、高層ビルがより垂直に迫って見えます。</p>
+          <ul class="check-list">
+            <li>西を見る → Trinity Church</li>
+            <li>東を見る → East River方向</li>
+            <li>横を見る → 金融機関・Federal Hall・NYSE</li>
+          </ul>
+          <p>という視線の違いを楽しむ。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">3</span><h4>Broad Street</h4></div>
+          <span class="point-label accent">Wall Streetとの交差点は必ず立ち止まる</span>
+          <p>ここが重要です。Federal HallとNYSEが向かい合う場所。Federal Hallの場所にはアメリカ初期国家形成の重要な歴史があり、Washingtonの初代大統領就任とも結びつきます。つまりここは、<br><strong class="highlight">アメリカ政治史 × アメリカ金融史</strong><br>が同じ交差点に存在しています。</p>
+          <p>写真を撮って終わるより、Federal Hallの階段付近から1～2分、周囲360度を見てください。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">4</span><h4>Stone Street</h4></div>
+          <span class="point-label accent">個人的にはWall Street以上におすすめ</span>
+          <p>Wall Streetから数分歩くだけで、街のスケールが突然変わります。Stone Street Historic Districtには、1835年の大火後に建てられた4～5階程度の商業建築がまとまって残ります。またStone、Pearl、South Williamなどの細く曲がった道路は、オランダ植民地時代の1640年代まで遡る街路です。<span class="source">(S Media)</span></p>
+          <span class="point-label soft">見てほしいもの</span>
+          <p>高さ。さっきまで40～60階の建物を見ていたのに、突然、<br>4階<br>5階<br>狭い道路<br>レンガ<br>になる。これが非常に重要です。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">5</span><h4>South William Street</h4></div>
+          <span class="point-label accent">「ヨーロッパっぽい」と感じるはず</span>
+          <p>ここもかなりおすすめします。道路が曲がり、幅も一定ではなく、一部には20世紀初頭に意図的にDutch Renaissance風へ改装された建物も残ります。<span class="source">(S Media)</span>Stone Streetよりさらに、<br><strong class="highlight">「マンハッタンの碁盤目とは違う」</strong><br>感覚が強い。</p>
+          <span class="point-label soft">見るポイント</span>
+          <ul class="check-list">
+            <li>stepped gable</li>
+            <li>mansard roof</li>
+            <li>狭い道路</li>
+            <li>建物が正面ではなく斜めに視界へ入ること</li>
+          </ul>
+          <p>Midtownとの違いを覚えておいてください。</p>
+        </div>
+      </div>
+
+      <div class="notice-plate">
+        <span class="notice-title">Lower Manhattanで「歩かなくていい通り」</span>
+        Water Streetを延々歩く必要はありません。現代的な大型ビルや交通量が多く、今回の目的ならStone／South Williamの方が街歩き価値は高いです。South Street Seaportまで北上するのも面白いですが、8/29はDUMBOを優先した方が全体として満足度が高いと思います。
+      </div>
+    </div>
+  </details>
+
+  <!-- 2 DUMBO -->
+  <details class="area-card" id="area-2" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">2</span>
+        <div><h3>DUMBO</h3><div class="stars">★★★★★</div></div>
+      </div>
+      <div class="area-concept">「道路まで工業遺産」</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">フェリーで着いたら、すぐ写真スポットへ直行するだけではなく、<br><strong class="highlight">地面 → 建物 → 橋</strong><br>の順に見るのがおすすめです。DUMBOは歴史的な工業地区で、2025年には26ブロックに及ぶ石畳等の大規模修復も完了しています。<span class="source">(ニューヨーク市公式サイト)</span></p>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">1</span><h4>Washington Street</h4></div>
+          <p>York Street → Water Street<br>最も有名な通り。Manhattan Bridgeが建物の間に見えます。</p>
+          <span class="point-label soft">ただし見るのは橋だけではない</span>
+          <p>左右を見てください。</p>
+          <ul class="check-list">
+            <li>大きな窓</li>
+            <li>太い柱</li>
+            <li>巨大な建物</li>
+            <li>レンガ</li>
+            <li>loading用途を思わせる1階</li>
+          </ul>
+          <p>があります。これは住宅街ではありません。<br><strong class="highlight">「人が暮らすためではなく、物を大量に作るための街」</strong><br>だったことが分かります。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">2</span><h4>Water Street</h4></div>
+          <p>Washington → Main Street<br>私はここもかなり好きです。Washington Streetより観光写真感が弱く、<strong class="highlight">倉庫街としてのDUMBO</strong>を感じやすい。</p>
+          <span class="point-label fact">見るところ</span>
+          <p>建物の横幅。West Villageのtownhouseと後で比較してください。West Villageでは家が1軒ずつ細い。DUMBOでは一棟がブロックのかなりの部分を占める。用途の違いが街並みにそのまま出ています。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">3</span><h4>Plymouth Street</h4></div>
+          <p>Main Street → Jay Street<br>時間があるなら非常におすすめ。Washington Streetより観光客が少なく、工場街の骨格を見るならこちらの方がよい部分もあります。石畳、線路跡、巨大なindustrial buildingなどに注目。DUMBO Historic DistrictにはWater、Plymouth、Jayなど旧工業地区の街路が含まれ、工業的streetscape自体が地区の重要な特徴とされています。<span class="source">(ニューヨーク市公式サイト)</span></p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">4</span><h4>Main Street</h4></div>
+          <span class="point-label accent">水辺へ出た瞬間を楽しむ</span>
+          <p>工場街を歩いて、<br>Main Street Park → East River<br>へ出る。ここで視界が一気に開きます。狭いindustrial canyonから、</p>
+          <ul class="check-list">
+            <li>Brooklyn Bridge</li>
+            <li>Manhattan skyline</li>
+            <li>East River</li>
+          </ul>
+          <p>へ。この空間の変化が気持ちいい。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 3 DUMBO -> Brooklyn Heights -->
+  <details class="route-box" id="area-3" open style="margin-bottom: 1.1rem;">
+    <summary class="route-box-summary"><span class="s-title">3. DUMBO → Brooklyn Heights</span><span class="chevron" aria-hidden="true">▾</span></summary>
+    <p class="lead-bold">今回ぜひ実現してほしい街の変化</p>
+    <div class="route-nodes">
+      <div class="route-node">Fulton Ferry Landing</div><span class="node-link"></span>
+      <div class="route-node">Old Fulton Street</div><span class="node-link"></span>
+      <div class="route-node">Henry Street</div><span class="node-link"></span>
+      <div class="route-node">Pineapple Street</div><span class="node-link"></span>
+      <div class="route-node">Willow Street</div><span class="node-link"></span>
+      <div class="route-node">Pierrepont Street</div><span class="node-link"></span>
+      <div class="route-node">Brooklyn Heights Promenade</div>
+    </div>
+  </details>
+
+  <!-- 4 Brooklyn Heights -->
+  <details class="area-card" id="area-4" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">4</span>
+        <div><h3>Brooklyn Heights</h3><div class="stars">★★★★★</div></div>
+      </div>
+      <div class="area-concept">「19世紀ニューヨークの住宅都市」</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">Brooklyn Heights Historic Districtは1965年指定で、NYC最初のHistoric Districtです。現在もWillow、Pineapple、Orange、Cranberry、Pierrepont、Columbia Heightsなど広い範囲で歴史的街並みが残っています。<span class="source">(ニューヨーク市公式サイト)</span></p>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">1</span><h4>Pineapple Street</h4></div>
+          <span class="point-label accent">「住宅街へ入った」と感じる入口</span>
+          <p>DUMBOから来るなら非常に良い。ここで、<br>倉庫 → townhouse<br>巨大窓 → 小さな住宅窓<br>石畳の工業地 → 街路樹の住宅街<br>へ変わります。その瞬間を意識してください。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">2</span><h4>Willow Street</h4></div>
+          <span class="point-label accent">Brooklyn Heightsで最優先</span>
+          <p>私ならここを必ず歩きます。</p>
+          <span class="point-label fact">見るもの</span>
+          <ul class="check-list">
+            <li>brownstone / brick rowhouse</li>
+            <li>stoop</li>
+            <li>鉄柵</li>
+            <li>小さな前庭</li>
+            <li>street tree</li>
+            <li>3～4階程度の高さ</li>
+          </ul>
+          <p>建物単体に派手さはありません。しかし、<br><strong class="highlight">同じ高さの住宅が連続すること</strong><br>によって非常に美しい街並みができています。これがニューヨークの住宅街の面白さです。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">3</span><h4>Orange / Pineapple / Cranberry Street</h4></div>
+          <p>名前も独特ですが、それ以上に、<br><strong class="highlight">短いeast-west streetの住宅景観</strong><br>が美しい。1本だけでなく、Willowを南北に歩きながら、<br>Orange → Pineapple → Cranberry<br>と横を覗くと面白いです。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">4</span><h4>Pierrepont Street</h4></div>
+          <span class="point-label soft">少し格が上がる感じを見る</span>
+          <p>Pierrepont Streetでは比較的大きく堂々とした住宅・施設も増えます。86 Pierrepont Streetは19世紀のabolitionist Lewis and Sarah Tappanとも関係する住宅でした。Brooklyn Heightsには奴隷制廃止運動に関連する歴史も残っています。<span class="source">(ニューヨーク市公式サイト)</span>単なる「高級住宅街」ではありません。19世紀のBrooklynにおける政治・宗教・市民社会の歴史も重なっています。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">5</span><h4>Columbia Heights → Promenade</h4></div>
+          <p>最後にPromenade。ここまで住宅街を歩いた後、<br><strong class="highlight">突然Manhattan全体が視界に入る</strong><br>のが理想です。いきなりPromenadeへ行くより、<br>DUMBO→住宅街→Promenade<br>の順の方が圧倒的に良いです。</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong class="label">Brooklyn Bridgeを渡るなら</strong>
+        <p style="margin: 0.4rem 0 0;">もし8/29に橋も歩くなら、<strong class="highlight">Brooklyn → Manhattan方向</strong>をおすすめします。前方にLower Manhattanが見えるからです。ただし私はこの日の目的が「街」なら、<strong class="highlight">DUMBO＋Brooklyn Heightsを削ってまでBrooklyn Bridgeを渡らなくてもよい</strong>と思います。橋そのものを体験する価値は高いですが、街歩きとしての情報量はBrooklyn Heightsの方が上です。</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- 5 West Village -->
+  <details class="area-card" id="area-5" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">5</span>
+        <div><h3>8月30日 West Village</h3><span class="area-badge">今回の街歩き第1位候補</span></div>
+      </div>
+      <div class="area-concept">60～90分、目的なく歩いてほしい</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">工程上、夕方にWest Villageを歩いて19:00にVillage Vanguardへ入る流れです。これは非常に良いです。</p>
+
+      <div class="route-box">
+        <div class="route-box-title">私ならこのルート (約60分。途中で止まりながらなら75～90分)</div>
+        <div class="route-nodes">
+          <div class="route-node"><span class="node-num">1</span>Washington Square Park</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">2</span>Washington Sq North</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">3</span>MacDougal St</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">4</span>Waverly Pl</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">5</span>Gay St</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">6</span>Christopher St</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">7</span>Bedford St</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">8</span>Grove St</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">9</span>Commerce St</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">10</span>Barrow St</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">11</span>West 10th St</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">12</span>7th Ave South</div><span class="node-link"></span>
+          <div class="route-node"><span class="node-num">13</span>Village Vanguard</div>
+        </div>
+      </div>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">1</span><h4>Washington Square North</h4></div>
+          <span class="point-label accent">最初に「19世紀の品のある住宅」を見る</span>
+          <p>Washington Square Park北側。ここでは公園よりも、<br><strong class="highlight">北側に並ぶtownhouse</strong><br>を見てください。Washington Square周辺には19世紀の住宅街として発展した痕跡がよく残ります。これから歩くVillageの「住宅都市」という基本形を最初に理解できます。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">2</span><h4>MacDougal Street</h4></div>
+          <span class="point-label soft">住宅街だけではないVillage</span>
+          <p>ここでは一気に、restaurant, café, bar, 学生, 観光客, 小規模店舗が増えます。「美しい住宅街」とは違うVillage。</p>
+          <span class="point-label fact">見る意味</span>
+          <p>West Villageには、静かな住宅街とBohemian／commercial cultureの両方があります。MacDougalは後者。長時間はいりません。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">3</span><h4>Gay Street</h4></div>
+          <span class="point-label accent">かなりおすすめ</span>
+          <p>短いです。しかし、<br>道が曲がる<br>狭い<br>建物が近い<br>というVillageらしさが凝縮されています。Midtownの直線グリッドとはまったく違います。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">4</span><h4>Bedford Street</h4></div>
+          <span class="point-label top">最重要</span>
+          <p>ここからは少しスマホをしまって歩いてください。</p>
+          <span class="point-label fact">見るもの</span>
+          <p>玄関。</p>
+          <ul class="check-list">
+            <li>stoop</li>
+            <li>door</li>
+            <li>window</li>
+            <li>basement entrance</li>
+            <li>iron railing</li>
+            <li>植木</li>
+          </ul>
+          <p>有名建築を見るのではなく、<br><strong class="highlight">一軒の家と道路の関係</strong><br>を見る。これがWest Villageの醍醐味です。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">5</span><h4>Grove Street</h4></div>
+          <span class="point-label top">私ならWest Villageで一番重視</span>
+          <p>4 Grove Streetには1833～34年建築のFederal-style row houseも残ります。<span class="source">(シティレコード)</span>さらに17 Grove Streetは1822年に遡る木造建築の重要例です。Greenwich Village周辺には、火災規制で後に建てにくくなった初期19世紀木造住宅が珍しく残ります。</p>
+          <span class="point-label soft">ただし</span>
+          <p>建物番号探しに夢中になる必要はありません。Grove Street全体の、<br>低さ / 木 / 煉瓦 / 玄関階段 / 小さなスケール<br>を見る方が重要です。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">6</span><h4>Commerce Street</h4></div>
+          <span class="point-label accent">「道そのもの」が面白い</span>
+          <p>短く曲がった通りです。ここでは、<br><strong class="highlight">「なぜこんな非効率な道を残しているのだろう」</strong><br>と思ってみてください。答えは、この地区が1811年のマンハッタン・グリッドへ完全には飲み込まれなかったから。都市の歴史が道路形状として残っています。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">7</span><h4>West 10th Street</h4></div>
+          <span class="point-label accent">Greenwich Villageらしい「グリッドの異常」</span>
+          <p>West 10thを歩いていると、普通のManhattanの感覚が狂います。Greenwich Villageでは古い道と後のグリッドがぶつかるため、<br><strong class="highlight">West 4th StreetとWest 10th Streetが交差する</strong><br>ような現象まで起こります。ここは「建築」より都市構造そのものを楽しむ場所。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">8</span><h4>Christopher Street</h4></div>
+          <p>BedfordやGroveより賑やかです。住宅街だけでなく、LGBTQ+史、店舗、バー、日常生活、観光が重なる通り。静かなGrove→賑やかなChristopherという差を見るのがおすすめです。</p>
+        </div>
+      </div>
+
+      <div class="priority-box">
+        <h5>West Villageで優先順位を付けるなら</h5>
+        <ul>
+          <li><span class="tier-top">絶対歩く：</span> Grove / Bedford / Commerce / W 10th</li>
+          <li><span class="tier-mid">時間があれば：</span> Perry / Barrow / Christopher / Waverly</li>
+          <li><span class="tier-low">雰囲気の比較用：</span> Bleecker / MacDougal</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <!-- 6 SoHo -->
+  <details class="area-card" id="area-6" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">6</span>
+        <div><h3>SoHo</h3><div class="stars">★★★★★</div></div>
+      </div>
+      <div class="area-concept">「1階ではなく上を見る街」</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">SoHoの核心はshoppingではありません。世界最大規模のcast-iron façade集積を含み、19世紀後半に商業・製造用として建てられたstore-and-loft buildingが街並みを形成しています。<span class="source">(ニューヨーク市公式サイト)</span></p>
+
+      <div class="route-box">
+        <div class="route-box-title">SoHoの最適ルート (これだけでも40～50分)</div>
+        <div class="route-nodes">
+          <div class="route-node">Broome × Greene</div><span class="node-link"></span>
+          <div class="route-node">Greeneを北へ</div><span class="node-link"></span>
+          <div class="route-node">Princeを東へ</div><span class="node-link"></span>
+          <div class="route-node">Woosterを南へ</div><span class="node-link"></span>
+          <div class="route-node">Springを東へ</div><span class="node-link"></span>
+          <div class="route-node">Mercerを北へ</div>
+        </div>
+      </div>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">1</span><h4>Greene Street</h4></div>
+          <span class="point-label top">SoHoでは圧倒的に最優先</span>
+          <p>Broome Street → Prince Street → Houston方向へ歩くのがおすすめ。</p>
+          <span class="point-label fact">見るもの</span>
+          <p>まず2階以上。</p>
+          <ul class="check-list">
+            <li>同じ形の細い柱</li>
+            <li>繰り返される窓</li>
+            <li>elaborate cornice</li>
+            <li>大きなwindow bay</li>
+            <li>白／クリーム／グレー系のcast iron</li>
+          </ul>
+          <p>を見る。<strong class="highlight">なぜ美しいのか</strong><br>cast ironは工場で同じ部材を複製できます。だから、<br>柱―窓―柱―窓―柱―窓<br>という強い反復が生まれる。絵画で言えばリズムです。Greene Streetでは建物を一軒ずつというより、<strong class="highlight">街路全体を一つのファサード作品</strong>として見てください。60 Greene Streetには1871年のRenaissance Revival倉庫、102 Greene Streetには1880～81年のstore-and-loft buildingなど、19世紀商業建築が連続します。<span class="source">(シティレコード)</span></p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">2</span><h4>Wooster Street</h4></div>
+          <span class="point-label accent">Greeneより少し静か</span>
+          <p>Greeneと平行します。こちらも非常におすすめ。Broadwayより人が少なく、建築を見るならWoosterの方が歩きやすい場合があります。見るものはGreeneと同じですが、店舗ではなく、<strong class="highlight">建物の柱と窓の連続性</strong>を見てください。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">3</span><h4>Mercer Street</h4></div>
+          <span class="point-label soft">少し無骨なSoHo</span>
+          <p>ここでもwarehouse / loftの大きな床・窓の性格がよく出ます。Greene→Wooster→Mercerと1本ずつずらして歩くと、同じSoHoでも微妙に雰囲気が違います。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">4</span><h4>Broome Street</h4></div>
+          <span class="point-label accent">横方向からSoHoを見る</span>
+          <p>Greene・Wooster・Mercerが南北軸。Broomeは東西軸。</p>
+          <span class="point-label fact">おすすめ理由</span>
+          <p>交差点から斜めに見ると、<strong class="highlight">cast-iron buildingの角</strong>がよく分かる。そして大きなcorniceや建物幅を把握しやすい。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">5</span><h4>Prince / Spring Street</h4></div>
+          <span class="point-label accent">建築＋現在のSoHo</span>
+          <p>ここは店と人が多い。歴史的建築だけでなく、<br><strong class="highlight">「19世紀industrial loftを2026年のluxury retailがどう使っているか」</strong><br>を見る通りです。つまり、外殻＝19世紀、中身＝21世紀というSoHoの矛盾を見る。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">6</span><h4>Broadway</h4></div>
+          <span class="point-label soft">歩きすぎない</span>
+          <p>有名ですが、街歩きなら優先度を下げます。人・店舗・交通が多く、SoHo＝shopping districtという印象が強くなりすぎるためです。ただし一度横切ってください。GreeneやWoosterとの差がよく分かります。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 7 NoLita -->
+  <details class="area-card" id="area-7" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">7</span>
+        <h3>NoLita</h3>
+      </div>
+      <div class="area-concept">「建物の粒が小さくなる」</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">SoHoとセットだから面白い。SoHoから東へ歩いてください。Broadway、Lafayetteを越える。すると、<br><strong class="highlight">巨大loft building → 小さなbuilding</strong><br>へ街が変わっていきます。その変化そのものを見るのが目的です。</p>
+
+      <div class="info-box">
+        <strong class="label">SoHo → NoLitaで必ず意識すること</strong>
+        <p style="margin: 0.4rem 0 0;">Prince Streetを東へ歩きながら、<br>Greene → Broadway → Lafayette → Elizabeth<br>と進む。数百mで、<br><strong class="highlight">工場・商業建築 → 大商業軸 → 小規模住宅・店舗</strong><br>へ変化します。今回もっとも「街の境界」が分かりやすい場所の一つです。</p>
+      </div>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">1</span><h4>Elizabeth Street</h4></div>
+          <span class="point-label top">NoLitaで最優先</span>
+          <p>Prince → Spring → Kenmareあたり。ここでは、</p>
+          <ul class="check-list">
+            <li>小さな店舗</li>
+            <li>narrow frontage</li>
+            <li>apartment entrance</li>
+            <li>fire escape</li>
+            <li>café</li>
+            <li>street tree</li>
+          </ul>
+          <p>を見る。SoHoと違い、<strong class="highlight">一棟の建物より、人と店の密度</strong>が主役になります。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">2</span><h4>Mott Street</h4></div>
+          <p>Elizabethより少し移民街の歴史を感じやすい。Little Italy／Chinatownとの接続も意識できます。</p>
+          <span class="point-label fact">見るもの</span>
+          <p>上を見る。現在1階がおしゃれな店でも、上階には古いtenement型建築の形が残る。これが面白い。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">3</span><h4>Mulberry Street</h4></div>
+          <p>より人が多く、Little Italy的要素も増えます。ただ、NoLitaの静かな雰囲気を味わうなら、<br><strong class="highlight">Elizabeth ＞ Mott ＞ Mulberry</strong><br>の順で私はおすすめします。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 8 Meatpacking -->
+  <details class="area-card" id="area-8" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">8</span>
+        <h3>9月6日 Meatpacking District</h3>
+      </div>
+      <div class="area-concept">Whitneyを出た直後に見る</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">Whitneyが16時頃までの工程なので、ここはそのまま歩けます。Meatpackingでは20～30分で十分。</p>
+
+      <div class="route-box">
+        <div class="route-nodes">
+          <div class="route-node">Whitney</div><span class="node-link"></span>
+          <div class="route-node">Gansevoort</div><span class="node-link"></span>
+          <div class="route-node">Washington</div><span class="node-link"></span>
+          <div class="route-node">Little W 12th</div><span class="node-link"></span>
+          <div class="route-node">9th Ave</div><span class="node-link"></span>
+          <div class="route-node">Hudson Street方面</div>
+        </div>
+        <p class="route-note">そしてWest Villageへ。</p>
+      </div>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">1</span><h4>Gansevoort Street</h4></div>
+          <span class="point-label top">必ず歩く</span>
+          <p>Whitneyから出たらそのままGansevoort Street。</p>
+          <span class="point-label fact">見るもの</span>
+          <ul class="check-list">
+            <li>低い建物</li>
+            <li>広めの道路</li>
+            <li>loading dock</li>
+            <li>canopy</li>
+            <li>Belgian block</li>
+            <li>変則的な交差点</li>
+          </ul>
+          <p>Gansevoort Market Historic Districtでは、古いGreenwich Villageの不規則街路と1811年グリッドが衝突するため、Gansevoort・Little West 12th・Ninth Avenue周辺に独特の広い交差空間が生まれています。ベルギーブロック舗装も歴史的特徴として残っています。<span class="source">(NYC Open Data)</span>ここはかなり面白いです。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">2</span><h4>Washington Street</h4></div>
+          <p>Whitney周辺から北へ少し。現在は洗練されていますが、建物の形を見るとindustrial / wholesale districtの名残があります。</p>
+          <span class="point-label fact">見方</span>
+          <p>高級店舗を見たら、<br><strong class="highlight">「この建物は本当に洋服を売るために造られたのか？」</strong><br>と考える。多くの場合、違います。用途が変わった街であることが分かります。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">3</span><h4>Little West 12th Street</h4></div>
+          <span class="point-label accent">名前からしてグリッドから外れている</span>
+          <p>ここもおすすめ。Gansevoort、9th Avenueと合わせて歩くと、<strong class="highlight">道路が妙な角度でぶつかる</strong>のが分かります。歴史的にはmarketやindustrial用途の建物が並んだ一帯です。Historic District自体もGansevoort、Little W 12th、Washington、9th Avenue、W14thなどを中心に構成されています。<span class="source">(ニューヨーク市公式サイト)</span></p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 9 Chelsea -->
+  <details class="area-card" id="area-9" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">9</span>
+        <h3>Chelsea</h3>
+      </div>
+      <div class="area-concept">「住宅Chelsea」と「工業Chelsea」の両方を見る</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">Chelseaに時間を使うなら、High Lineだけではなく地上も見てください。</p>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><h4>① West 20th / ② West 21st / ③ West 22nd Street</h4></div>
+          <p>9th Ave～10th Ave<br>この3本がおすすめです。Chelsea Historic Districtには1830年代以降のrowhouseがまとまって残り、深めの前庭や統一感のある住宅街景観が特徴です。<span class="source">(S Media)</span></p>
+          <span class="point-label fact">見るもの</span>
+          <ul class="check-list">
+            <li>stoop</li>
+            <li>uniform rowhouses</li>
+            <li>front garden</li>
+            <li>brick / brownstone</li>
+            <li>church / seminary的なinstitutional buildings</li>
+            <li>街路樹</li>
+          </ul>
+          <p>West Villageと似ているようで、<strong class="highlight">こちらの方が道が真っ直ぐ</strong>。ここが重要。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><h4>④ 10th Avenue</h4></div>
+          <p>こちらへ出ると急にスケールが変わります。現在のWest ChelseaはHigh Line再生と合わせてmixed-use化・住宅化が進み、歴史的低層地区と新しい大型建築をつなぐよう都市計画されています。<span class="source">(zr.planning.nyc.gov)</span>つまり、<br>20th Streetの古いrowhouse → 10th Ave → High Line沿いの新築建築<br>と見る。100～200年の都市変化を数分で見られます。</p>
+        </div>
+      </div>
+
+      <div class="notice-plate">
+        <span class="notice-title">ただし9月6日は工程表を見る限り、Chelseaを深く歩かなくてよいと思います。</span>
+        Morgan 10:30、Whitney 14:00、その後SoHo／NoLitaがあります。High LineやChelseaを詰め込むより、SoHo／NoLitaに時間を残す方を推奨します。
+      </div>
+    </div>
+  </details>
+
+  <!-- 10 Upper East Side -->
+  <details class="area-card" id="area-10" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">10</span>
+        <div><h3>9月1日 Upper East Side</h3><div class="stars">★★★★<span class="star-faint">★</span></div></div>
+      </div>
+      <div class="area-concept">「富にも違う顔がある」</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">工程表ではGuggenheim後、Carnegie Hill→Madison Ave→70～80丁目台を歩く予定になっています。これは非常に良い選択です。</p>
+
+      <div class="route-box">
+        <div class="route-box-title">面白い歩き方（東西方向に横断する）</div>
+        <div class="route-nodes">
+          <div class="route-node">Fifth Avenue</div><span class="node-link"></span>
+          <div class="route-node">Madison Avenue</div><span class="node-link"></span>
+          <div class="route-node">Park Avenue</div><span class="node-link"></span>
+          <div class="route-node">Lexington Avenue</div>
+        </div>
+        <p class="route-note">これがおすすめです。</p>
+      </div>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">1</span><h4>Fifth Avenue</h4></div>
+          <span class="point-label accent">Central Park沿い</span>
+          <p>ここは、park＋museum＋grand apartment＋mansionの世界。Guggenheimを出た時点では、街の片側がCentral Parkなので開放感があります。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">2</span><h4>East 88th / 89th Street</h4></div>
+          <span class="point-label accent">Carnegie Hill</span>
+          <p>Guggenheimから1～2ブロック東へ入る。Fifth Avenueとは急に違って、<strong class="highlight">落ち着いた住宅街</strong>になります。大通りだけを歩かないことが重要です。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">3</span><h4>Madison Avenue</h4></div>
+          <span class="point-label accent">86th → 79th → 72nd方面</span>
+          <p>Upper East Sideではぜひここを歩いてください。Madison Avenueは57～86丁目がBIDにも指定された主要な高級retail corridorです。<span class="source">(ニューヨーク市公式サイト)</span></p>
+          <span class="point-label fact">見るもの</span>
+          <p>Times Squareとは逆です。<br>Times Square：大きく目立つ<br>Madison Avenue：<strong class="highlight">小さく上品に目立つ</strong><br>ブランド街でも都市空間の作り方が全然違います。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">4</span><h4>East 73rd Street</h4></div>
+          <span class="point-label top">私なら70丁目台でここを選ぶ</span>
+          <p>Madisonから東へ入ってみてください。125 E 73rd Stには1909～10年建築のneo-Federal dwellingなどもあり、Upper East Sideらしいtownhouseの歴史的景観が残ります。<span class="source">(シティレコード)</span></p>
+          <span class="point-label fact">見るもの</span>
+          <ul class="check-list">
+            <li>townhouse</li>
+            <li>limestone</li>
+            <li>brick</li>
+            <li>decorative doorway</li>
+            <li>ironwork</li>
+            <li>大型apartmentとの混在</li>
+          </ul>
+          <p>West Villageと比較してください。<br>同じ低層住宅でも、<br>West Village＝親密・少し不規則<br>Upper East Side＝整然・格式<br>という違いがあります。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">5</span><h4>East 70th Street</h4></div>
+          <p>8/31にFrickへ行った際にも少し見てください。Frick自体が1 E 70th。周囲にも歴史的豪邸・townhouseが残り、34 E 70thも1880年代住宅を1920年代に大規模改装した歴史的邸宅です。<span class="source">(シティレコード)</span></p>
+          <p>Frickを出たら<strong class="highlight">5th Aveから70th StreetをMadisonまで一往復</strong>するだけでも価値があります。10分程度です。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">6</span><h4>Park Avenue</h4></div>
+          <span class="point-label accent">「マンション暮らしの富」</span>
+          <p>Madisonとはまったく違います。中央分離帯があり、道路幅が広い。そして、<strong class="highlight">大型prewar apartment</strong>が連続します。815 Park Avenueは1917年のneo-Georgian apartment building。20世紀初頭の高級集合住宅化を見る一例です。<span class="source">(シティレコード)</span></p>
+          <span class="point-label fact">見るもの (店ではありません)</span>
+          <ul class="check-list">
+            <li>建物入口</li>
+            <li>doorman</li>
+            <li>canopy</li>
+            <li>stone façade</li>
+            <li>中央分離帯</li>
+            <li>setback</li>
+          </ul>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><span class="street-idx">7</span><h4>Lexington Avenue</h4></div>
+          <span class="point-label accent">あえて見る価値がある</span>
+          <p>一番美しい通りではありません。むしろ、日常的な店・交通・地下鉄が増えます。だから面白い。同じEast 73rd Streetを、<br>Fifth → Madison → Park → Lexington<br>と歩くと、<strong class="highlight">ほんの3ブロックで街の役割が変化します</strong>。これはぜひ体験してください。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 11 Midtown -->
+  <details class="area-card" id="area-11" open>
+    <summary class="area-header">
+      <div class="area-title-row">
+        <span class="area-number">11</span>
+        <h3>Midtown</h3>
+      </div>
+      <div class="area-concept">「通りごとの役割」が極端</div>
+      <span class="chevron" aria-hidden="true">▾</span>
+    </summary>
+    <div class="area-body">
+      <p class="area-intro">Midtownは住宅街のようにゆっくり歩くより、<strong class="highlight">avenueごとの性格の違い</strong>を見る場所です。</p>
+
+      <div class="street-grid">
+        <div class="street-card">
+          <div class="street-card-head"><h4>Fifth Avenue (53rd → 59th Street)</h4></div>
+          <p>8/31のMoMA→Frick移動でちょうど体験できます。<br>53rd：MoMA<br>57th：luxury / skyscraper (Tiffany, Louis Vuitton)<br>59th：Plaza / Central Park</p>
+          <span class="point-label fact">面白い点</span>
+          <p>北へ行くほど、<br>Midtown office / retail → luxury retail → Central Park / Upper East Side<br>へ変わります。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><h4>49th・50th Street (Rockefeller Center)</h4></div>
+          <p>FifthとSixth Avenueの間を歩いてください。Rockefeller Centerは建物1棟ではなく、<strong class="highlight">plaza・庭・地下・高層ビル・artを組み合わせた一体的都市空間</strong>として見るべきです。</p>
+          <p>特に、Fifth Avenue → Channel Gardens → sunken plaza → 30 Rockという奥行きを見る。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><h4>Sixth Avenue (48～53丁目)</h4></div>
+          <p>Fifthと比較してください。こちらは一気に、大企業・巨大office towerのcanyonになります。街歩きとして美しいとは限りません。しかし、<strong class="highlight">「働くMidtown」</strong>を見るなら重要です。</p>
+        </div>
+        <div class="street-card">
+          <div class="street-card-head"><h4>Broadway / Times Square</h4></div>
+          <span class="point-label soft">美しさを期待せず、情報密度を見る</span>
+          <p>建物よりLED。人より広告。道路より人。この<strong class="highlight">異常な密度自体が体験</strong>です。長くいる必要はなく、10～20分で十分。</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 12-14 Others -->
+  <div class="mini-grid">
+    <details class="mini-card" id="area-12" open>
+      <summary><span class="s-title">12. Yankee Stadium周辺</span><span class="chevron" aria-hidden="true">▾</span></summary>
+      <p><strong class="highlight">Bronxを5～10分だけ見る</strong><br>今回、Monument Parkは優先順位が非常に高いため、街歩きのために開門を遅らせないことをおすすめします。工程表でも開門後Monument Park直行になっています。ただし駅を降りたら周囲を見る。</p>
+      <p><strong>River Avenue:</strong> まず、高架鉄道＋stadium＋店舗＋人を見る。これはUpper East Sideとは真逆です。鉄道インフラが道路空間を強く支配します。</p>
+      <p><strong>East 161st Street / Grand Concourse:</strong> 時間が5～10分余れば東方向へ。ここまで出ると、stadium district → civic / residential Bronxへ変わります。Grand Concourse Historic Districtには主にArt Decoや19～20世紀Revival系の建築がまとまり、161st付近ではBronx County CourthouseやJoyce Kilmer Parkなどもあります。<span class="source">(ニューヨーク市公式サイト)</span></p>
+      <div class="notice-plate" style="margin-top: 0.6rem;">
+        ただし当日は、<strong class="highlight" style="color:#fff;">Monument Park ＞ Bronx街歩き</strong>です。ここは赤ラインです。
+      </div>
+    </details>
+
+    <details class="mini-card" id="area-13" open>
+      <summary><span class="s-title">13. Queens / US Open</span><span class="chevron" aria-hidden="true">▾</span></summary>
+      <p><strong class="highlight">街歩きを追加しなくてよい</strong><br>9/2はUS Openに振り切る工程です。私はJackson HeightsやFlushing中心部を追加しません。代わりに、<strong class="highlight">7 trainの車窓を街歩きの一部にする</strong>ことをおすすめします。地下から地上へ出たらスマホを見ず外を見る。</p>
+      <ul class="check-list">
+        <li>low-rise housing</li>
+        <li>elevated railway</li>
+        <li>warehouse</li>
+        <li>highway</li>
+        <li>apartment</li>
+        <li>商店街</li>
+        <li>Manhattan skylineが遠ざかる様子</li>
+      </ul>
+      <p>を見る。これだけでも、<strong class="highlight">ManhattanだけがNew Yorkではない</strong>と分かります。</p>
+    </details>
+
+    <details class="mini-card full" id="area-14" open>
+      <summary><span class="s-title">14. Central Park</span><span class="chevron" aria-hidden="true">▾</span></summary>
+      <p>通りではありませんが「見方」を変える。8/31は、The Mall → Bethesda Terrace → Bow Bridgeで正解です。</p>
+      <div class="mini-sub-grid">
+        <div class="msg-item"><strong>The Mall</strong><p>真っ直ぐな軸線とAmerican elmを見る。普通の自然ではなく、「自然を建築のように設計している」と見る。</p></div>
+        <div class="msg-item"><strong>Bethesda Terrace</strong><p>階段を上から見る。次に下から見る。次にarcadeからLake方向を見る。視界が次々切り替わるよう設計されていることに注目してください。</p></div>
+        <div class="msg-item"><strong>Bow Bridge</strong><p>橋単体ではなく、Lake＋木＋遠くのapartment skylineを見る。ここでは、「自然の中に都市が少しだけ見える」構図がCentral Parkらしい。</p></div>
+        <div class="msg-item"><strong>Reservoir東側</strong><p>9/1、Met→Guggenheim間。ここは視線を遠くしてください。West VillageやSoHoでは建物の細部を見る。Reservoirでは逆に、水面＋空＋遠方のskylineを見る。一日の中で視覚をリセットできます。</p></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- Bottom Summary -->
+  <div class="page-bottom">
+    <h2>今回の時間配分での私の優先順位</h2>
+    <p>特に8/30はWest Villageを60～90分確保、9/6はChelsea／High Lineを無理に増やさずSoHo・NoLitaを60分以上確保するのがおすすめです。最終工程表でも9/6は、8/30にWest Villageを十分歩けていればSoHo／NoLitaへ比重を移す方針になっています。</p>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  try {
+    var isMobile = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+    if (isMobile) {
+      document.querySelectorAll('.page-container details[open]').forEach(function (d) {
+        d.removeAttribute('open');
+      });
+    }
+    window.addEventListener('beforeprint', function () {
+      document.querySelectorAll('.page-container details:not([open])').forEach(function (d) {
+        d.setAttribute('data-reopened-for-print', '');
+        d.setAttribute('open', '');
+      });
+    });
+    window.addEventListener('afterprint', function () {
+      document.querySelectorAll('.page-container details[data-reopened-for-print]').forEach(function (d) {
+        d.removeAttribute('open');
+        d.removeAttribute('data-reopened-for-print');
+      });
+    });
+  } catch (e) {}
+
+  try {
+    var fab = document.getElementById('tocFabBtn');
+    var overlay = document.getElementById('tocOverlay');
+    var panel = document.getElementById('siteToc');
+    if (fab && overlay && panel) {
+      var closeBtn = panel.querySelector('.toc-close');
+      var openToc = function () {
+        panel.classList.add('is-open');
+        overlay.classList.add('is-open');
+        fab.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('toc-open');
+      };
+      var closeToc = function () {
+        panel.classList.remove('is-open');
+        overlay.classList.remove('is-open');
+        fab.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('toc-open');
+      };
+      fab.addEventListener('click', function () {
+        if (panel.classList.contains('is-open')) { closeToc(); } else { openToc(); }
+      });
+      overlay.addEventListener('click', closeToc);
+      if (closeBtn) closeBtn.addEventListener('click', closeToc);
+
+      panel.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var id = a.getAttribute('href').slice(1);
+          var target = document.getElementById(id);
+          if (target && target.tagName === 'DETAILS') {
+            target.setAttribute('open', '');
+          }
+          closeToc();
+        });
+      });
+
+      var expandAllBtn = document.getElementById('tocExpandAllBtn');
+      var collapseAllBtn = document.getElementById('tocCollapseAllBtn');
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', function () {
+          document.querySelectorAll('.page-container details').forEach(function (d) { d.setAttribute('open', ''); });
+          closeToc();
+        });
+      }
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', function () {
+          document.querySelectorAll('.page-container details').forEach(function (d) { d.removeAttribute('open'); });
+          closeToc();
+        });
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
